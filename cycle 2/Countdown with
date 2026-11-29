@@ -1,0 +1,13 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int x = 1; ; x++) {
+        if (x == 7) {
+            break;
+        }
+        cout << x << " ";
+    }
+    cout << "Stop!" << endl;
+    return 0;
+}
