@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Task 1: Compress array, remove zeros\n\n";
+
+    const int N = 10;
+    int arr[N];
+
+    cout << "Enter " << N << " elements:\n";
+    for (int i = 0; i < N; i++)
+        cin >> arr[i];
+
+    cout << "\nOriginal array: ";
+    for (int i = 0; i < N; i++)
+        cout << arr[i] << " ";
+    cout << "\n";
+
+    int write = 0;
+    for (int i = 0; i < N; i++)
+    {
+        if (arr[i] != 0)
+        {
+            arr[write] = arr[i];
+            write++;
+        }
+    }
+
+    for (int i = write; i < N; i++)
+        arr[i] = -1;
+
+    cout << "Compressed array: ";
+    for (int i = 0; i < N; i++)
+        cout << arr[i] << " ";
+    cout << "\n";
+
+    return 0;
+}
