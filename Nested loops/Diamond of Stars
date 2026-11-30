@@ -1,0 +1,33 @@
+#include <iostream>
+#include <cstdlib>
+
+int main() {
+    int height;
+
+    std::cout << "Enter an odd positive height of the diamond: ";
+    std::cin >> height;
+
+    if (height <= 0 || height % 2 == 0) {
+        std::cout << "Error: height must be a positive odd number.\n";
+        return 1;
+    }
+
+    int middleRow = height / 2;
+
+    for (int row = 0; row < height; ++row) {
+        int spaces = std::abs(middleRow - row);
+        int stars = height - 2 * spaces;
+
+        for (int i = 0; i < spaces; ++i) {
+            std::cout << ' ';
+        }
+
+        for (int i = 0; i < stars; ++i) {
+            std::cout << '*';
+        }
+
+        std::cout << '\n';
+    }
+
+    return 0;
+}
