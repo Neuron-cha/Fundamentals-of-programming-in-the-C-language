@@ -1,0 +1,42 @@
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+using namespace std;
+
+int main()
+{
+    cout << "Task 2: Sum of elements below a given level\n\n";
+
+    const int SIZE = 10;
+    int arr[SIZE];
+
+    int rangeStart, rangeEnd, level, sum = 0;
+
+    srand(time(NULL));
+
+    cout << "Enter the start of the range: ";
+    cin >> rangeStart;
+    cout << "Enter the end of the range: ";
+    cin >> rangeEnd;
+    cout << "Enter the level value: ";
+    cin >> level;
+
+   
+    for (int i = 0; i < SIZE; i++)
+    {
+        arr[i] = rangeStart + rand() % (rangeEnd - rangeStart);
+        cout << arr[i] << " ";
+    }
+    cout << "\n\n";
+
+   
+    for (int i = 0; i < SIZE; i++)
+    {
+        if (arr[i] < level)
+            sum += arr[i];
+    }
+
+    cout << "Sum of elements less than " << level << ": " << sum << "\n";
+
+    return 0;
+}
