@@ -1,0 +1,50 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Task 2: Merge two arrays into one\n\n";
+
+    const int SIZE = 5;
+    const int TOTAL = 10;
+
+    int a[SIZE], b[SIZE], result[TOTAL];
+
+    cout << "Enter " << SIZE << " elements of the first array:\n";
+    for (int i = 0; i < SIZE; i++)
+        cin >> a[i];
+
+    cout << "Enter " << SIZE << " elements of the second array:\n";
+    for (int i = 0; i < SIZE; i++)
+        cin >> b[i];
+
+    int pos = 0;
+
+    for (int i = 0; i < SIZE; i++)
+        if (a[i] > 0)
+            result[pos++] = a[i];
+    for (int i = 0; i < SIZE; i++)
+        if (b[i] > 0)
+            result[pos++] = b[i];
+
+    for (int i = 0; i < SIZE; i++)
+        if (a[i] == 0)
+            result[pos++] = a[i];
+    for (int i = 0; i < SIZE; i++)
+        if (b[i] == 0)
+            result[pos++] = b[i];
+
+    for (int i = 0; i < SIZE; i++)
+        if (a[i] < 0)
+            result[pos++] = a[i];
+    for (int i = 0; i < SIZE; i++)
+        if (b[i] < 0)
+            result[pos++] = b[i];
+
+    cout << "\nResult array: ";
+    for (int i = 0; i < TOTAL; i++)
+        cout << result[i] << " ";
+    cout << "\n";
+
+    return 0;
+}
