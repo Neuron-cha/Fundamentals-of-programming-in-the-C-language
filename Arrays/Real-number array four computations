@@ -1,0 +1,90 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main()
+{
+    cout << "Task 4: Computations on a real-number array\n\n";
+
+    int n;
+    cout << "Enter the number of elements N: ";
+    cin >> n;
+
+    if (n <= 0)
+    {
+        cout << "N must be positive!\n";
+        return 1;
+    }
+
+    double* arr = new double[n];
+    for (int i = 0; i < n; i++)
+    {
+        cout << "arr[" << i << "] = ";
+        cin >> arr[i];
+    }
+
+    
+    double sumNeg = 0;
+    for (int i = 0; i < n; i++)
+        if (arr[i] < 0)
+            sumNeg += arr[i];
+
+    
+    int minIdx = 0, maxIdx = 0;
+    for (int i = 1; i < n; i++)
+    {
+        if (arr[i] < arr[minIdx]) minIdx = i;
+        if (arr[i] > arr[maxIdx]) maxIdx = i;
+    }
+
+   
+    int left = min(minIdx, maxIdx);
+    int right = max(minIdx, maxIdx);
+    double prodBetween = 1;
+    bool hasBetween = false;
+    for (int i = left + 1; i < right; i++)
+    {
+        prodBetween *= arr[i];
+        hasBetween = true;
+    }
+    if (!hasBetween)
+        prodBetween = 0; 
+
+   
+    double prodEven = 1;
+    bool hasEven = false;
+    for (int i = 0; i < n; i += 2)
+    {
+        prodEven *= arr[i];
+        hasEven = true;
+    }
+    if (!hasEven)
+        prodEven = 0;
+
+   
+    int firstNeg = -1, lastNeg = -1;
+    for (int i = 0; i < n; i++)
+    {
+        if (arr[i] < 0)
+        {
+            if (firstNeg == -1) firstNeg = i;
+            lastNeg = i;
+        }
+    }
+
+    double sumBetweenNeg = 0;
+    if (firstNeg != -1 && lastNeg != -1 && firstNeg != lastNeg)
+    {
+        for (int i = firstNeg + 1; i < lastNeg; i++)
+            sumBetweenNeg += arr[i];
+    }
+
+    cout << "\n--- Results ---\n";
+    cout << "1) Sum of negative elements: " << sumNeg << "\n";
+    cout << "2) Product between min and max: " << prodBetween << "\n";
+    cout << "3) Product of even-index elements: " << prodEven << "\n";
+    cout << "4) Sum between first and last negative: " << sumBetweenNeg << "\n";
+
+    delete[] arr;
+    return 0;
+}
