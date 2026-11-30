@@ -1,0 +1,87 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Enter matrix order n: ";
+    cin >> n;
+
+    int** matrix = new int* [n];
+    for (int i = 0; i < n; i++)
+        matrix[i] = new int[n];
+
+    srand(time(NULL));
+
+    cout << "\nMatrix:\n";
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            matrix[i][j] = rand() % 100;
+            cout << matrix[i][j] << "\t";
+        }
+        cout << "\n";
+    }
+
+    int maxAbove = matrix[0][0];
+    bool hasAbove = false;
+    for (int i = 0; i < n; i++)
+        for (int j = i + 1; j < n; j++)
+        {
+            if (!hasAbove || matrix[i][j] > maxAbove)
+            {
+                maxAbove = matrix[i][j];
+                hasAbove = true;
+            }
+        }
+
+    int maxBelow = matrix[0][0];
+    bool hasBelow = false;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < i; j++)
+        {
+            if (!hasBelow || matrix[i][j] > maxBelow)
+            {
+                maxBelow = matrix[i][j];
+                hasBelow = true;
+            }
+        }
+
+    int maxLeftBottom = matrix[0][0];
+    bool hasLeftBottom = false;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n - 1 - i; j++)
+        {
+            if (!hasLeftBottom || matrix[i][j] > maxLeftBottom)
+            {
+                maxLeftBottom = matrix[i][j];
+                hasLeftBottom = true;
+            }
+        }
+
+    int maxRightTop = matrix[0][0];
+    bool hasRightTop = false;
+    for (int i = 0; i < n; i++)
+        for (int j = n - i; j < n; j++)
+        {
+            if (!hasRightTop || matrix[i][j] > maxRightTop)
+            {
+                maxRightTop = matrix[i][j];
+                hasRightTop = true;
+            }
+        }
+
+    cout << "\nMax above main diagonal: " << maxAbove << "\n";
+    cout << "Max below main diagonal: " << maxBelow << "\n";
+    cout << "Max above secondary diagonal: " << maxLeftBottom << "\n";
+    cout << "Max below secondary diagonal: " << maxRightTop << "\n";
+
+    for (int i = 0; i < n; i++)
+        delete[] matrix[i];
+    delete[] matrix;
+
+    return 0;
+}
