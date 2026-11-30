@@ -1,0 +1,97 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <limits>
+#include <string>
+
+struct Level {
+    std::string name;
+    int minFactor;
+    int maxFactor;
+    int questions;
+};
+
+int main() {
+    std::srand(static_cast<unsigned>(std::time(nullptr)));
+
+    std::cout << "Multiplication Table Quiz\n";
+    std::cout << "Choose difficulty level:\n";
+    std::cout << "1 - Easy   (numbers 1..9,   5 questions)\n";
+    std::cout << "2 - Medium (numbers 2..12, 10 questions)\n";
+    std::cout << "3 - Hard   (numbers 2..20, 15 questions)\n";
+    std::cout << "Your choice: ";
+
+    int choice;
+    std::cin >> choice;
+
+    Level level;
+
+    switch (choice) {
+    case 1:
+        level = { "Easy", 1, 9, 5 };
+        break;
+    case 2:
+        level = { "Medium", 2, 12, 10 };
+        break;
+    case 3:
+        level = { "Hard", 2, 20, 15 };
+        break;
+    default:
+        std::cout << "Invalid choice. Program stopped.\n";
+        return 1;
+    }
+
+    int correctAnswers = 0;
+
+    std::cout << "\nLevel: " << level.name << "\n\n";
+
+    for (int questionNumber = 1; questionNumber <= level.questions; ++questionNumber) {
+        int firstNumber = level.minFactor + std::rand() % (level.maxFactor - level.minFactor + 1);
+        int secondNumber = level.minFactor + std::rand() % (level.maxFactor - level.minFactor + 1);
+
+        std::cout << "Question " << questionNumber << ": "
+            << firstNumber << " * " << secondNumber << " = ";
+
+        int userAnswer;
+        std::cin >> userAnswer;
+
+        if (!std::cin) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid input. This question is counted as wrong.\n";
+            std::cout << "Correct answer: " << firstNumber * secondNumber << "\n\n";
+            continue;
+        }
+
+        int correctAnswer = firstNumber * secondNumber;
+
+        if (userAnswer == correctAnswer) {
+            std::cout << "Correct!\n\n";
+            ++correctAnswers;
+        }
+        else {
+            std::cout << "Wrong. Correct answer: " << correctAnswer << "\n\n";
+        }
+    }
+
+    double percentage = 100.0 * correctAnswers / level.questions;
+
+    std::cout << "Result:\n";
+    std::cout << "Correct answers: " << correctAnswers << " / " << level.questions << "\n";
+    std::cout << "Percentage: " << percentage << "%\n";
+
+    if (percentage >= 90.0) {
+        std::cout << "Grade: Excellent\n";
+    }
+    else if (percentage >= 75.0) {
+        std::cout << "Grade: Good\n";
+    }
+    else if (percentage >= 50.0) {
+        std::cout << "Grade: Satisfactory\n";
+    }
+    else {
+        std::cout << "Grade: Bad\n";
+    }
+
+    return 0;
+}
