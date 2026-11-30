@@ -1,0 +1,43 @@
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+using namespace std;
+
+int main()
+{
+    cout << "Task 1: Min and Max in a random array\n\n";
+
+    const int SIZE = 10;
+    const int LOW = 10;
+    const int HIGH = 20;
+
+    int arr[SIZE];
+
+    srand(time(NULL));
+
+    
+    for (int i = 0; i < SIZE; i++)
+    {
+        arr[i] = LOW + rand() % (HIGH - LOW);
+        cout << arr[i] << " ";
+    }
+    cout << "\n\n";
+
+    
+    int minVal = arr[0];
+    int maxVal = arr[0];
+
+    
+    for (int i = 1; i < SIZE; i++)
+    {
+        if (arr[i] > maxVal)
+            maxVal = arr[i];
+        if (arr[i] < minVal)
+            minVal = arr[i];
+    }
+
+    cout << "Min: " << minVal << "\n";
+    cout << "Max: " << maxVal << "\n";
+
+    return 0;
+}
