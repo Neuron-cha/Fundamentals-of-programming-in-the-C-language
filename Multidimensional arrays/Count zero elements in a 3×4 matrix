@@ -1,0 +1,35 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    const int ROWS = 3;
+    const int COLS = 4;
+    int matrix[ROWS][COLS];
+
+    srand(time(NULL));
+
+    for (int i = 0; i < ROWS; i++)
+        for (int j = 0; j < COLS; j++)
+            matrix[i][j] = rand() % 10;
+
+    cout << "Matrix:\n";
+    for (int i = 0; i < ROWS; i++)
+    {
+        for (int j = 0; j < COLS; j++)
+            cout << matrix[i][j] << " ";
+        cout << "\n";
+    }
+
+    int countZero = 0;
+    for (int i = 0; i < ROWS; i++)
+        for (int j = 0; j < COLS; j++)
+            if (matrix[i][j] == 0)
+                countZero++;
+
+    cout << "\nZero elements count: " << countZero << "\n";
+
+    return 0;
+}
