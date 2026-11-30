@@ -1,0 +1,51 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Task 3: Max and min profit month in a range\n\n";
+
+    const int MONTHS = 12;
+    double profit[MONTHS];
+
+    
+    for (int i = 0; i < MONTHS; i++)
+    {
+        cout << "Profit for month " << (i + 1) << ": ";
+        cin >> profit[i];
+    }
+
+    int from, to;
+    cout << "\nEnter the range (two month numbers from 1 to 12): ";
+    cin >> from >> to;
+
+    
+    int startIdx = from - 1;
+    int endIdx = to - 1;
+
+    
+    if (startIdx < 0 || endIdx >= MONTHS || startIdx > endIdx)
+    {
+        cout << "Invalid range!\n";
+        return 1;
+    }
+
+    
+    int maxIdx = startIdx;
+    int minIdx = startIdx;
+
+    for (int i = startIdx + 1; i <= endIdx; i++)
+    {
+        if (profit[i] > profit[maxIdx])
+            maxIdx = i;
+        if (profit[i] < profit[minIdx])
+            minIdx = i;
+    }
+
+    cout << "\nMax profit: month " << (maxIdx + 1)
+        << " (" << profit[maxIdx] << ")\n";
+    cout << "Min profit: month " << (minIdx + 1)
+        << " (" << profit[minIdx] << ")\n";
+
+    return 0;
+}
