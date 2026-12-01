@@ -1,0 +1,26 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, k;
+    cout << "Enter n: ";
+    cin >> n;
+
+    int arr[100], result[100];
+    cout << "Enter " << n << " integers:\n";
+    for (int i = 0; i < n; i++) cin >> arr[i];
+
+    cout << "Enter k: ";
+    cin >> k;
+    k = k % n;   // handle k > n
+
+    for (int i = 0; i < n; i++) {
+        int newIndex = (i + k) % n;
+        result[newIndex] = arr[i];
+    }
+
+    cout << "Result: ";
+    for (int i = 0; i < n; i++) cout << result[i] << " ";
+    cout << "\n";
+    return 0;
+}
