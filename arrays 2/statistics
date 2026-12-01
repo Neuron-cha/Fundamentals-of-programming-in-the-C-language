@@ -1,0 +1,31 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter n (<=100): ";
+    cin >> n;
+
+    int arr[100];
+    cout << "Enter " << n << " integers:\n";
+    for (int i = 0; i < n; i++) cin >> arr[i];
+
+    long long sumPositive = 0;
+    int countNegative = 0;
+    int maxElement = arr[0];   // initialize with first element!
+    int maxIndex = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > 0) sumPositive += arr[i];
+        if (arr[i] < 0) countNegative++;
+        if (arr[i] > maxElement) {
+            maxElement = arr[i];
+            maxIndex = i;
+        }
+    }
+
+    cout << "Sum of positive elements: " << sumPositive << "\n";
+    cout << "Count of negative elements: " << countNegative << "\n";
+    cout << "Max element: " << maxElement << " at index " << maxIndex << "\n";
+    return 0;
+}
