@@ -1,0 +1,27 @@
+#include <iostream>
+using namespace std;
+
+// Возвращает значения и индексы min и max через ссылки
+void FindMinMax(int arr[], int size,
+    int& minVal, int& minIdx,
+    int& maxVal, int& maxIdx) {
+    minVal = maxVal = arr[0];
+    minIdx = maxIdx = 0;
+
+    for (int i = 1; i < size; i++) {
+        if (arr[i] < minVal) { minVal = arr[i]; minIdx = i; }
+        if (arr[i] > maxVal) { maxVal = arr[i]; maxIdx = i; }
+    }
+}
+
+int main() {
+    int arr[] = { 7, 3, 9, 1, 5, 12, 4 };
+    int size = sizeof(arr) / sizeof(arr[0]);
+
+    int minV, minI, maxV, maxI;
+    FindMinMax(arr, size, minV, minI, maxV, maxI);
+
+    cout << "Min: " << minV << " at index " << minI << endl;
+    cout << "Max: " << maxV << " at index " << maxI << endl;
+    return 0;
+}
