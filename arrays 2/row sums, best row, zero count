@@ -1,0 +1,34 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int m, n;
+    cout << "Enter m and n (<=10): ";
+    cin >> m >> n;
+
+    int A[10][10];
+    cout << "Enter matrix:\n";
+    for (int i = 0; i < m; i++)
+        for (int j = 0; j < n; j++) cin >> A[i][j];
+
+    int bestSum = -99999;
+    int bestRow = 0;
+    int zeroCount = 0;
+
+    for (int i = 0; i < m; i++) {
+        int currentRowSum = 0;          // reset for each row!
+        for (int j = 0; j < n; j++) {
+            currentRowSum += A[i][j];
+            if (A[i][j] == 0) zeroCount++;
+        }
+        cout << "Row " << i << " sum = " << currentRowSum << "\n";
+        if (currentRowSum > bestSum) {
+            bestSum = currentRowSum;
+            bestRow = i;
+        }
+    }
+
+    cout << "Best row: " << bestRow << " (sum = " << bestSum << ")\n";
+    cout << "Total zeros: " << zeroCount << "\n";
+    return 0;
+}
