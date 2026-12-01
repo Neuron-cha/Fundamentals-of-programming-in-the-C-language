@@ -1,0 +1,24 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+string ConvertToBase(int number, int base) {
+    if (base < 2 || base > 36) return "Error: base must be 2..36";
+    if (number == 0) return "0";
+
+    string digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    string result = "";
+
+    while (number > 0) {
+        result = digits[number % base] + result; // добавляем цифру слева
+        number /= base;
+    }
+    return result;
+}
+
+int main() {
+    cout << "27 in base 16 = " << ConvertToBase(27, 16) << endl; // 1B
+    cout << "13 in base 5  = " << ConvertToBase(13, 5) << endl; // 23
+    cout << "35 in base 18 = " << ConvertToBase(35, 18) << endl; // 1H
+    return 0;
+}
