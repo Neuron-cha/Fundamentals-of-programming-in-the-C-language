@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter n: ";
+    cin >> n;
+
+    int A[10][10], B[10][10];
+    cout << "Enter matrix:\n";
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++) cin >> A[i][j];
+
+    long long mainDiagSum = 0;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            if (i == j) {                      // main diagonal
+                mainDiagSum += A[i][j];        // sum from A, before doubling
+                B[i][j] = A[i][j] * 2;
+            }
+            else if (i + j == n - 1) {       // secondary diagonal
+                B[i][j] = A[i][j] + 10;
+            }
+            else {
+                B[i][j] = A[i][j];
+            }
+        }
+    }
+
+    cout << "Matrix B:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) cout << B[i][j] << " ";
+        cout << "\n";
+    }
+    cout << "Sum of main diagonal (of A): " << mainDiagSum << "\n";
+    return 0;
+}
