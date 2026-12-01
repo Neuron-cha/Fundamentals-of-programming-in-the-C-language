@@ -1,0 +1,78 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+// Рисует кубик символами (значение 1..6)
+void DrawDie(int value) {
+    const char* faces[7][3] = {
+        { "   ", "   ", "   " },          // 0 (не используется)
+        { "   ", " * ", "   " },          // 1
+        { "*  ", "   ", "  *" },          // 2
+        { "*  ", " * ", "  *" },          // 3
+        { "* *", "   ", "* *" },          // 4
+        { "* *", " * ", "* *" },          // 5
+        { "* *", "* *", "* *" }           // 6
+    };
+    for (int i = 0; i < 3; i++)
+        cout << "  " << faces[value][i] << "  ";
+    cout << endl;
+}
+
+// Бросок одного кубика
+int RollDie() {
+    return rand() % 6 + 1;
+}
+
+int main() {
+    srand(time(NULL));
+
+    int choice;
+    cout << "Who goes first? 1 - You, 2 - Computer: ";
+    cin >> choice;
+
+    int humanTotal = 0, compTotal = 0;
+    const int ROUNDS = 5;
+
+    for (int round = 1; round <= ROUNDS; round++) {
+        cout << "\n--- Round " << round << " ---\n";
+
+        if (choice == 1) {
+            // Ход человека
+            int h1 = RollDie(), h2 = RollDie();
+            cout << "Your dice:\n"; DrawDie(h1); DrawDie(h2);
+            cout << "Your sum: " << h1 + h2 << endl;
+            humanTotal += h1 + h2;
+
+            // Ход компьютера
+            int c1 = RollDie(), c2 = RollDie();
+            cout << "Computer dice:\n"; DrawDie(c1); DrawDie(c2);
+            cout << "Computer sum: " << c1 + c2 << endl;
+            compTotal += c1 + c2;
+        }
+        else {
+            // Компьютер ходит первым
+            int c1 = RollDie(), c2 = RollDie();
+            cout << "Computer dice:\n"; DrawDie(c1); DrawDie(c2);
+            cout << "Computer sum: " << c1 + c2 << endl;
+            compTotal += c1 + c2;
+
+            int h1 = RollDie(), h2 = RollDie();
+            cout << "Your dice:\n"; DrawDie(h1); DrawDie(h2);
+            cout << "Your sum: " << h1 + h2 << endl;
+            humanTotal += h1 + h2;
+        }
+    }
+
+    cout << "\n===== RESULTS =====\n";
+    cout << "Your total:     " << humanTotal << endl;
+    cout << "Computer total: " << compTotal << endl;
+    cout << "Your average per roll:     " << (double)humanTotal / ROUNDS << endl;
+    cout << "Computer average per roll: " << (double)compTotal / ROUNDS << endl;
+
+    if (humanTotal > compTotal)      cout << "You win!\n";
+    else if (humanTotal < compTotal) cout << "Computer wins!\n";
+    else                             cout << "Draw!\n";
+
+    return 0;
+}
