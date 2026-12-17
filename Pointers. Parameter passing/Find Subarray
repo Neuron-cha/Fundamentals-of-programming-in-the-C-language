@@ -1,0 +1,25 @@
+#include <iostream>
+
+// Returns pointer to start of B inside A, or nullptr if not found
+const int* findSubarray(const int* A, int sizeA, const int* B, int sizeB) {
+    if (sizeB == 0) return A;
+    if (sizeB > sizeA) return nullptr;
+
+    for (int i = 0; i <= sizeA - sizeB; ++i) {
+        bool match = true;
+        for (int j = 0; j < sizeB; ++j) {
+            if (A[i + j] != B[j]) { match = false; break; }
+        }
+        if (match) return &A[i];
+    }
+    return nullptr;
+}
+
+int main() {
+    int A[] = {1, 2, 3, 4, 5, 6};
+    int B[] = {3, 4, 5};
+    const int* res = findSubarray(A, 6, B, 3);
+    if (res) std::cout << "Found at index: " << (res - A) << "\n";
+    else std::cout << "Not found\n";
+    return 0;
+}
