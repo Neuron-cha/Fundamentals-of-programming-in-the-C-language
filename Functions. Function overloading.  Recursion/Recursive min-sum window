@@ -1,0 +1,48 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+const int SIZE = 100;
+const int WINDOW = 10;
+
+int findMinSumPos(int arr[], int pos, int bestPos, int bestSum) {
+    if (pos > SIZE - WINDOW) return bestPos;
+
+    int currentSum = 0;
+    for (int i = pos; i < pos + WINDOW; i++) {
+        currentSum += arr[i];
+    }
+
+    if (currentSum < bestSum) {
+        bestSum = currentSum;
+        bestPos = pos;
+    }
+
+    return findMinSumPos(arr, pos + 1, bestPos, bestSum);
+}
+
+int main() {
+    srand(time(0));
+    int arr[SIZE];
+
+    for (int i = 0; i < SIZE; i++) {
+        arr[i] = rand() % 100;
+    }
+
+    cout << "Array: ";
+    for (int i = 0; i < SIZE; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+
+    int initialSum = 0;
+    for (int i = 0; i < WINDOW; i++) {
+        initialSum += arr[i];
+    }
+
+    int pos = findMinSumPos(arr, 0, 0, initialSum);
+    cout << "Position with minimum sum of 10 numbers: " << pos << endl;
+
+    return 0;
+}
