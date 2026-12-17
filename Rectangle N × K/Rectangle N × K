@@ -1,0 +1,19 @@
+#include <iostream>
+using namespace std;
+
+void printRectangle(int n, int k) {
+    for (int i = 0; i < n; i++) {          // n rows (height)
+        for (int j = 0; j < k; j++) {      // k columns (width)
+            cout << "* ";
+        }
+        cout << endl;
+    }
+}
+
+int main() {
+    int n, k;
+    cout << "Enter height and width: ";
+    cin >> n >> k;
+    printRectangle(n, k);
+    return 0;
+}
