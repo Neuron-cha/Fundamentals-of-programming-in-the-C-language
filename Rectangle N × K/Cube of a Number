@@ -1,0 +1,14 @@
+#include <iostream>
+using namespace std;
+
+double cube(double x) {
+    return x * x * x;
+}
+
+int main() {
+    double x;
+    cout << "Enter a number: ";
+    cin >> x;
+    cout << "Cube of " << x << " = " << cube(x) << endl;
+    return 0;
+}
