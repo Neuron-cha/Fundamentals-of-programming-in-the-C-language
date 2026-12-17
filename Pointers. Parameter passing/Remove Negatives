@@ -1,0 +1,23 @@
+#include <iostream>
+
+int* removeNegatives(const int* arr, int size, int* newSize) {
+    *newSize = 0;
+    for (int i = 0; i < size; ++i)
+        if (arr[i] >= 0) ++(*newSize);
+
+    int* result = new int[*newSize];
+    int k = 0;
+    for (int i = 0; i < size; ++i)
+        if (arr[i] >= 0) result[k++] = arr[i];
+    return result;
+}
+
+int main() {
+    int arr[] = {-2, 5, -7, 0, 3, -1, 8};
+    int newSize;
+    int* res = removeNegatives(arr, 7, &newSize);
+    for (int i = 0; i < newSize; ++i) std::cout << res[i] << " ";
+    std::cout << "\n";
+    delete[] res;
+    return 0;
+}
