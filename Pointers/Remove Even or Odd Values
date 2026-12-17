@@ -1,0 +1,42 @@
+#include <iostream>
+
+int* removeByParity(const int* arr, int size, bool removeEven, int* newSize) {
+    *newSize = 0;
+    for (int i = 0; i < size; ++i) {
+        bool isEven = (arr[i] % 2 == 0);
+        if (removeEven ? !isEven : isEven) ++(*newSize);
+    }
+
+    int* result = new int[*newSize];
+    int k = 0;
+    for (int i = 0; i < size; ++i) {
+        bool isEven = (arr[i] % 2 == 0);
+        if (removeEven ? !isEven : isEven) result[k++] = arr[i];
+    }
+    return result;
+}
+
+int main() {
+    int M;
+    std::cout << "Enter M: ";
+    std::cin >> M;
+
+    int* A = new int[M];
+    std::cout << "Enter elements: ";
+    for (int i = 0; i < M; ++i) std::cin >> A[i];
+
+    int choice;
+    std::cout << "Menu:\n1 - Remove even\n2 - Remove odd\nChoice: ";
+    std::cin >> choice;
+
+    bool removeEven = (choice == 1);
+    int newSize;
+    int* res = removeByParity(A, M, removeEven, &newSize);
+
+    std::cout << "Result: ";
+    for (int i = 0; i < newSize; ++i) std::cout << res[i] << " ";
+    std::cout << "\n";
+
+    delete[] A; delete[] res;
+    return 0;
+}
