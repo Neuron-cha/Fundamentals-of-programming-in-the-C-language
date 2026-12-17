@@ -1,0 +1,28 @@
+#include <iostream>
+using namespace std;
+
+bool isPrime(int x)
+{
+    if (x < 2) return false;
+    for (int d = 2; d * d <= x; d++)
+        if (x % d == 0) return false;
+    return true;
+}
+
+int countPrimes(const int arr[], int n)
+{
+    int count = 0;
+    for (int i = 0; i < n; i++)
+        if (isPrime(arr[i])) count++;
+    return count;
+}
+
+int main()
+{
+    const int SIZE = 12;
+    int arr[SIZE] = {2, 4, 7, 9, 11, 15, 17, 20, 23, 25, 29, 30};
+
+    cout << "Primes: " << countPrimes(arr, SIZE) << "\n";
+
+    return 0;
+}
