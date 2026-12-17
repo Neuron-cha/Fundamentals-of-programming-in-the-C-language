@@ -1,0 +1,18 @@
+#include <iostream>
+
+void sumAndProduct(const int* arr, int size, int* sum, long long* product) {
+    *sum = 0;
+    *product = 1;
+    for (int i = 0; i < size; ++i) {
+        *sum += arr[i];
+        *product *= arr[i];
+    }
+}
+
+int main() {
+    int arr[] = {2, 3, 4, 5};
+    int s; long long p;
+    sumAndProduct(arr, 4, &s, &p);
+    std::cout << "Sum: " << s << ", Product: " << p << "\n";
+    return 0;
+}
