@@ -1,0 +1,19 @@
+#include <iostream>
+using namespace std;
+
+bool isPositive(int x) {
+    return x > 0;      // true if positive; false if negative (or 0)
+}
+
+int main() {
+    int x;
+    cout << "Enter a number: ";
+    cin >> x;
+
+    if (isPositive(x))
+        cout << "The number is positive" << endl;
+    else
+        cout << "The number is negative" << endl;
+
+    return 0;
+}
