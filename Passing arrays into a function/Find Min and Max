@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+void findMinMax(const int arr[], int n, int &minVal, int &minIdx,
+                int &maxVal, int &maxIdx)
+{
+    minVal = maxVal = arr[0];
+    minIdx = maxIdx = 0;
+
+    for (int i = 1; i < n; i++)
+    {
+        if (arr[i] < minVal) { minVal = arr[i]; minIdx = i; }
+        if (arr[i] > maxVal) { maxVal = arr[i]; maxIdx = i; }
+    }
+}
+
+int main()
+{
+    const int SIZE = 10;
+    int arr[SIZE] = {7, -3, 15, 0, 42, -8, 15, 3, 99, -1};
+
+    int minVal, minIdx, maxVal, maxIdx;
+    findMinMax(arr, SIZE, minVal, minIdx, maxVal, maxIdx);
+
+    cout << "Min: " << minVal << " (index " << minIdx << ")\n";
+    cout << "Max: " << maxVal << " (index " << maxIdx << ")\n";
+
+    return 0;
+}
