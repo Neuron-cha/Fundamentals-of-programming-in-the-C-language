@@ -1,0 +1,24 @@
+#include <iostream>
+
+int* insertBlock(const int* arr, int size, int index, const int* block, int blockSize, int* newSize) {
+    if (index < 0 || index > size) { *newSize = size; return nullptr; }
+    *newSize = size + blockSize;
+    int* result = new int[*newSize];
+    for (int i = 0; i < index; ++i) result[i] = arr[i];
+    for (int i = 0; i < blockSize; ++i) result[index + i] = block[i];
+    for (int i = index; i < size; ++i) result[blockSize + i] = arr[i];
+    return result;
+}
+
+int main() {
+    int arr[] = {1, 2, 5, 6};
+    int block[] = {3, 4};
+    int newSize;
+    int* res = insertBlock(arr, 4, 2, block, 2, &newSize);
+    if (res) {
+        for (int i = 0; i < newSize; ++i) std::cout << res[i] << " ";
+        std::cout << "\n";
+        delete[] res;
+    }
+    return 0;
+}
