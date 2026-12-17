@@ -1,0 +1,24 @@
+#include <iostream>
+
+int* removeBlock(const int* arr, int size, int index, int count, int* newSize) {
+    if (index < 0 || index >= size || count < 0) { *newSize = size; return nullptr; }
+    if (index + count > size) count = size - index;
+
+    *newSize = size - count;
+    int* result = new int[*newSize];
+    for (int i = 0; i < index; ++i) result[i] = arr[i];
+    for (int i = index + count; i < size; ++i) result[i - count] = arr[i];
+    return result;
+}
+
+int main() {
+    int arr[] = {1, 2, 3, 4, 5, 6};
+    int newSize;
+    int* res = removeBlock(arr, 6, 2, 2, &newSize);
+    if (res) {
+        for (int i = 0; i < newSize; ++i) std::cout << res[i] << " ";
+        std::cout << "\n";
+        delete[] res;
+    }
+    return 0;
+}
