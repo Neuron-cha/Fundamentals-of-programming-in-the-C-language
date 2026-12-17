@@ -1,0 +1,20 @@
+#include <iostream>
+
+int* appendBlock(const int* arr, int size, const int* block, int blockSize, int* newSize) {
+    *newSize = size + blockSize;
+    int* result = new int[*newSize];
+    for (int i = 0; i < size; ++i) result[i] = arr[i];
+    for (int i = 0; i < blockSize; ++i) result[size + i] = block[i];
+    return result;
+}
+
+int main() {
+    int arr[] = {1, 2, 3};
+    int block[] = {4, 5};
+    int newSize;
+    int* res = appendBlock(arr, 3, block, 2, &newSize);
+    for (int i = 0; i < newSize; ++i) std::cout << res[i] << " ";
+    std::cout << "\n";
+    delete[] res;
+    return 0;
+}
