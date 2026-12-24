@@ -1,0 +1,31 @@
+template <typename T>
+void roots(T a, T b) {
+    const double eps = 1e-12;
+    if (abs(static_cast<double>(a)) < eps) {
+        if (abs(static_cast<double>(b)) < eps)
+            cout << "Бесконечно много решений.\n";
+        else
+            cout << "Решений нет.\n";
+        return;
+    }
+    cout << "Корень линейного уравнения: x = "
+         << -static_cast<double>(b) / a << '\n';
+}
+template <typename T>
+void roots(T a, T b, T c) {
+    const double eps = 1e-12;
+    double A = a, B = b, C = c;
+    if (abs(A) < eps) {
+        roots(B, C); 
+        return;
+    }
+    double d = B * B - 4 * A * C;
+    if (d < -eps) {
+        cout << "Действительных корней нет.\n";
+    } else if (abs(d) <= eps) {
+        cout << "Один корень: x = " << -B / (2 * A) << '\n';
+    } else {
+        cout << "Два корня: x1 = " << (-B - sqrt(d)) / (2 * A)
+             << ", x2 = " << (-B + sqrt(d)) / (2 * A) << '\n';
+    }
+}
