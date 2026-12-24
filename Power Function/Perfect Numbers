@@ -1,0 +1,31 @@
+#include <iostream>
+using namespace std;
+
+bool isPerfect(int n) {
+    if (n <= 1) return false;
+    int sum = 0;
+    for (int i = 1; i < n; i++) {
+        if (n % i == 0) {
+            sum += i;
+        }
+    }
+    return sum == n;
+}
+
+void findPerfectNumbers(int start, int end) {
+    cout << "Perfect numbers in range [" << start << ", " << end << "]: ";
+    for (int i = start; i <= end; i++) {
+        if (isPerfect(i)) {
+            cout << i << " ";
+        }
+    }
+    cout << endl;
+}
+
+int main() {
+    int start, end;
+    cout << "Enter range start and end: ";
+    cin >> start >> end;
+    findPerfectNumbers(start, end);
+    return 0;
+}
