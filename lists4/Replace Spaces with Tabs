@@ -1,0 +1,23 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+string replaceSpacesWithTabs(string str) {
+    string result = "";
+    for (int i = 0; i < str.length(); i++) {
+        if (str[i] == ' ') {
+            result += '\t';
+        } else {
+            result += str[i];
+        }
+    }
+    return result;
+}
+
+int main() {
+    string str;
+    cout << "Enter a string: ";
+    getline(cin, str);
+    cout << "Result: " << replaceSpacesWithTabs(str) << endl;
+    return 0;
+}
