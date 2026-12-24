@@ -1,0 +1,10 @@
+void task3() {
+    vector<int> a = readArray("A");
+    vector<int> b = readArray("B");
+    vector<int> result;
+    result.reserve(a.size() + b.size());
+    result.insert(result.end(), a.begin(), a.end());
+    result.insert(result.end(), b.begin(), b.end());
+    cout << "Объединенный массив: ";
+    print(result);
+}
