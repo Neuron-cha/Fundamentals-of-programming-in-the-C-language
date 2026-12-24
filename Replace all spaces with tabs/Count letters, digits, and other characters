@@ -1,0 +1,24 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    string s;
+    cout << "Enter a string: ";
+    getline(cin, s);
+
+    int letters = 0, digits = 0, others = 0;
+
+    for (unsigned char c : s) {
+        if (isalpha(c))      letters++;
+        else if (isdigit(c)) digits++;
+        else                 others++;
+    }
+
+    cout << "Letters: " << letters << endl;
+    cout << "Digits: " << digits << endl;
+    cout << "Other characters: " << others << endl;
+    return 0;
+}
