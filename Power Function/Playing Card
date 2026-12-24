@@ -1,0 +1,22 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+void printCard(string rank, string suit) {
+    cout << "+-------+" << endl;
+    cout << "|       |" << endl;
+    cout << "|  " << rank << "    |" << endl;
+    cout << "|   " << suit << "   |" << endl;
+    cout << "|       |" << endl;
+    cout << "+-------+" << endl;
+}
+
+int main() {
+    string rank, suit;
+    cout << "Enter card rank (2-10, J, Q, K, A): ";
+    cin >> rank;
+    cout << "Enter card suit (H, D, C, S): ";
+    cin >> suit;
+    printCard(rank, suit);
+    return 0;
+}
