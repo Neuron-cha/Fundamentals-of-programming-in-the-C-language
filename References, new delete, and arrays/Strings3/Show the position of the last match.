@@ -1,0 +1,39 @@
+void task5() {
+    string s;
+    char ch;
+    cout << "Введите строку: ";
+    getline(cin, s);
+    cout << "Введите искомый символ: ";
+    cin.get(ch);
+    size_t pos = s.rfind(ch);
+    if (pos == string::npos)
+        cout << "Такого символа в строке нет.\n";
+    else
+        cout << "Последнее совпадение находится на позиции "
+             << pos + 1 << ".\n";
+}
+int main() {
+    setlocale(LC_ALL, "");
+    int choice;
+    do {
+        cout << "\n=== Урок 14: домашнее задание ===\n"
+             << "1. Подсчет занятых и свободных ячеек\n"
+             << "2. Копирование фрагмента строки с m по n\n"
+             << "3. Удаление фрагмента строки с m по n\n"
+             << "4. Все позиции заданного символа\n"
+             << "5. Последняя позиция заданного символа\n"
+             << "0. Выход\nВыбор: ";
+        cin >> choice;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        switch (choice) {
+            case 1: task1(); break;
+            case 2: task2(); break;
+            case 3: task3(); break;
+            case 4: task4(); break;
+            case 5: task5(); break;
+            case 0: break;
+            default: cout << "Неверный пункт.\n";
+        }
+    } while (choice != 0);
+    return 0;
+}
