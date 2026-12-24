@@ -1,0 +1,18 @@
+void task4() {
+    string s;
+    char ch;
+    cout << "Введите строку: ";
+    getline(cin, s);
+    cout << "Введите искомый символ: ";
+    cin.get(ch);
+    bool found = false;
+    cout << "Позиции совпадений: ";
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == ch) {
+            cout << i + 1 << ' ';
+            found = true;
+        }
+    }
+    if (!found) cout << "совпадений нет";
+    cout << '\n';
+}
