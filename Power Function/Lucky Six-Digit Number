@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+
+bool isLucky(int number) {
+    if (number < 100000 || number > 999999) {
+        return false;
+    }
+    int firstHalf = 0;
+    int secondHalf = 0;
+    int temp = number;
+    for (int i = 0; i < 3; i++) {
+        secondHalf += temp % 10;
+        temp /= 10;
+    }
+    for (int i = 0; i < 3; i++) {
+        firstHalf += temp % 10;
+        temp /= 10;
+    }
+    return firstHalf == secondHalf;
+}
+
+int main() {
+    int number;
+    cout << "Enter a six-digit number: ";
+    cin >> number;
+    if (isLucky(number)) {
+        cout << "The number is lucky!" << endl;
+    } else {
+        cout << "The number is not lucky." << endl;
+    }
+    return 0;
+}
