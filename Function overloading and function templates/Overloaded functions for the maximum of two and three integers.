@@ -1,0 +1,76 @@
+int maxValue(int a, int b) { return (a > b ? a : b); }
+int maxValue(int a, int b, int c) { return maxValue(maxValue(a, b), c); }
+
+void task1() {
+    int n;
+    cout << "Количество элементов: ";
+    cin >> n;
+    if (n <= 0) { cout << "Размер должен быть положительным.\n"; return; }
+    vector<double> a(n);
+    cout << "Введите " << n << " чисел: ";
+    for (double &x : a) cin >> x;
+    cout << "Среднее арифметическое = " << average(a.data(), n) << '\n';
+}
+void task2() {
+    int type;
+    cout << "1 — линейное уравнение, 2 — квадратное: ";
+    cin >> type;
+    if (type == 1) {
+        double a, b;
+        cout << "Введите коэффициенты a и b: ";
+        cin >> a >> b;
+        roots(a, b);
+    } else if (type == 2) {
+        double a, b, c;
+        cout << "Введите коэффициенты a, b и c: ";
+        cin >> a >> b >> c;
+        roots(a, b, c);
+    } else cout << "Нет такого пункта.\n";
+}
+void task3() {
+    double x; int n;
+    cout << "Введите вещественное число: "; cin >> x;
+    cout << "Количество знаков после точки: "; cin >> n;
+    cout << fixed << setprecision(max(0, min(n, 12)))
+         << roundTo(x, n) << defaultfloat << '\n';
+}
+void task4() {
+    int a[] = {4, -2, 15, 7, 9};
+    int b[2][3] = {{1, 8, 3}, {12, -4, 6}};
+    int c[2][2][3] = {{{1, 5, 3}, {7, 2, 9}},
+                      {{-1, 14, 4}, {6, 8, 10}}};
+    cout << "Одномерный массив: максимум = " << max1D(a, 5) << '\n';
+    cout << "Двумерный массив: максимум = " << max2D(b, 2, 3) << '\n';
+    cout << "Трехмерный массив: максимум = " << max3D(c, 2, 2, 3) << '\n';
+}
+void task5() {
+    int a, b, c;
+    cout << "Введите два целых числа: "; cin >> a >> b;
+    cout << "Максимум = " << maxValue(a, b) << '\n';
+    cout << "Введите три целых числа: "; cin >> a >> b >> c;
+    cout << "Максимум = " << maxValue(a, b, c) << '\n';
+}
+int main() {
+    setlocale(LC_ALL, "");
+    int choice;
+    do {
+        cout << "\n=== Урок 9: домашнее задание ===\n"
+             << "1. Среднее арифметическое массива\n"
+             << "2. Корни линейного/квадратного уравнения\n"
+             << "3. Округление числа\n"
+             << "4. Максимум в массивах 1D, 2D, 3D\n"
+             << "5. Максимум двух и трех целых\n"
+             << "0. Выход\nВыбор: ";
+        cin >> choice;
+        switch (choice) {
+            case 1: task1(); break;
+            case 2: task2(); break;
+            case 3: task3(); break;
+            case 4: task4(); break;
+            case 5: task5(); break;
+            case 0: break;
+            default: cout << "Неверный пункт.\n";
+        }
+    } while (choice != 0);
+    return 0;
+}
