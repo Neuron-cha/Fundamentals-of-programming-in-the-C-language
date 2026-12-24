@@ -1,0 +1,32 @@
+void task2() {
+    int n;
+    cout << "Размер массива: "; cin >> n;
+    if (n <= 0) { cout << "Размер должен быть положительным.\n"; return; }
+    vector<int> a(n);
+    uniform_int_distribution<int> dist(-20, 20);
+    cout << "Сгенерированный массив: ";
+    for (int &x : a) x = dist(rng);
+    print(a);
+
+    int left = -1, right = -1;
+    for (int i = 0; i < n; ++i)
+        if (a[i] < 0) { left = i; break; }
+    for (int i = n - 1; i >= 0; --i)
+        if (a[i] < 0) { right = i; break; }
+
+    if (left == -1) {
+        cout << "Отрицательных элементов нет — сортировать нечего.\n";
+        return;
+    }
+    cout << "Левый отрицательный элемент: индекс " << left
+         << ", значение " << a[left] << '\n';
+    cout << "Правый отрицательный элемент: индекс " << right
+         << ", значение " << a[right] << '\n';
+    if (right - left <= 1) {
+        cout << "Между крайними отрицательными элементами нет элементов.\n";
+        return;
+    }
+    sort(a.begin() + left + 1, a.begin() + right);
+    cout << "После сортировки промежутка: ";
+    print(a);
+}
