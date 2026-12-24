@@ -1,0 +1,20 @@
+#include <iostream>
+
+int main() {
+    int A, B;
+    std::cout << "Enter A and B: ";
+    std::cin >> A >> B;
+
+    for (int num = A; num <= B; ++num) {
+        int count = 0;
+        std::cout << "Divisors for " << num << ": ";
+        for (int d = 1; d <= num; ++d) {
+            if (num % d == 0) {
+                std::cout << d << " ";
+                count++;
+            }
+        }
+        std::cout << "| Count: " << count << "\n";
+    }
+    return 0;
+}
