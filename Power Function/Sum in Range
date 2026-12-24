@@ -1,0 +1,23 @@
+#include <iostream>
+using namespace std;
+
+int sumInRange(int a, int b) {
+    if (a > b) {
+        int temp = a;
+        a = b;
+        b = temp;
+    }
+    int sum = 0;
+    for (int i = a; i <= b; i++) {
+        sum += i;
+    }
+    return sum;
+}
+
+int main() {
+    int a, b;
+    cout << "Enter two integers: ";
+    cin >> a >> b;
+    cout << "Sum in range: " << sumInRange(a, b) << endl;
+    return 0;
+}
