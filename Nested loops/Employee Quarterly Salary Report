@@ -1,0 +1,21 @@
+#include <iostream>
+#include <string>
+
+int main() {
+    const int employeeCount = 12;
+    double totalQuarterSum = 0.0;
+
+    for (int i = 1; i <= employeeCount; ++i) {
+        double march, april, may;
+        std::cout << "Enter salary for employee " << i << " (March, April, May): ";
+        std::cin >> march >> april >> may;
+
+        double employeeQuarterSum = march + april + may;
+        std::cout << "Employee " << i << " quarterly payout: " << employeeQuarterSum << "\n";
+
+        totalQuarterSum += employeeQuarterSum;
+    }
+
+    std::cout << "Total payout for all employees for the quarter: " << totalQuarterSum << "\n";
+    return 0;
+}
