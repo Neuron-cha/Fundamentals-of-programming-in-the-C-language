@@ -1,0 +1,10 @@
+void task1() {
+    vector<int> a = readArray("A");
+    vector<int> b = readArray("B");
+    vector<int> result;
+    for (int x : a)
+        if (!contains(b, x) && !contains(result, x))
+            result.push_back(x);
+    cout << "Элементы A, отсутствующие в B (без повторений): ";
+    print(result);
+}
