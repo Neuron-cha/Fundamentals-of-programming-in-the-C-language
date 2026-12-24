@@ -1,0 +1,15 @@
+void task2() {
+    string s;
+    cout << "Введите строку: ";
+    getline(cin, s);
+    int m, n;
+    cout << "Введите m и n (нумерация с единицы): ";
+    cin >> m >> n;
+    if (m < 1 || n < m || n > static_cast<int>(s.size())) {
+        cout << "Некорректные границы. Длина строки: " << s.size() << '\n';
+        return;
+    }
+    string part = s.substr(m - 1, n - m + 1);
+    cout << "Выбранный отрезок: " << part << '\n';
+    cout << "Отрезок записан в отдельную строку: " << part << '\n';
+}
