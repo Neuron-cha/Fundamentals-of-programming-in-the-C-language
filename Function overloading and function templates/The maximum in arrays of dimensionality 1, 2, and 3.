@@ -1,0 +1,23 @@
+template <typename T>
+T max1D(const T a[], int n) {
+    T m = a[0];
+    for (int i = 1; i < n; ++i) if (a[i] > m) m = a[i];
+    return m;
+}
+template <typename T>
+T max2D(const T a[][3], int rows, int cols) {
+    T m = a[0][0];
+    for (int i = 0; i < rows; ++i)
+        for (int j = 0; j < cols; ++j)
+            if (a[i][j] > m) m = a[i][j];
+    return m;
+}
+template <typename T>
+T max3D(const T a[][2][3], int x, int y, int z) {
+    T m = a[0][0][0];
+    for (int i = 0; i < x; ++i)
+        for (int j = 0; j < y; ++j)
+            for (int k = 0; k < z; ++k)
+                if (a[i][j][k] > m) m = a[i][j][k];
+    return m;
+}
