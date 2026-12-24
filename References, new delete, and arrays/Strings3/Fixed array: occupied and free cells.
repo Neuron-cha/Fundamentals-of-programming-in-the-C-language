@@ -1,0 +1,13 @@
+void task1() {
+    const int CAPACITY = 100;
+    char text[CAPACITY]{};
+    cout << "Введите строку (не более " << CAPACITY - 1
+         << " символов): ";
+    cin.getline(text, CAPACITY);
+    int used = 0;
+    while (used < CAPACITY && text[used] != '\0') ++used;
+    cout << "Занято ячеек (символов): " << used << '\n';
+    cout << "Свободно ячеек для символов: "
+         << (CAPACITY - 1 - used) << '\n';
+    cout << "Одна ячейка зарезервирована под '\\0'.\n";
+}
