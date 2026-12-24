@@ -1,0 +1,14 @@
+void task3() {
+    string s;
+    cout << "Введите строку: ";
+    getline(cin, s);
+    int m, n;
+    cout << "Введите m и n (нумерация с единицы): ";
+    cin >> m >> n;
+    if (m < 1 || n < m || n > static_cast<int>(s.size())) {
+        cout << "Некорректные границы. Длина строки: " << s.size() << '\n';
+        return;
+    }
+    s.erase(m - 1, n - m + 1);
+    cout << "Строка после удаления: " << s << '\n';
+}
