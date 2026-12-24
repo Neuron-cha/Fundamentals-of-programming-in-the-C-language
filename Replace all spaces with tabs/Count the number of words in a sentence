@@ -1,0 +1,26 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    string s;
+    cout << "Enter a sentence: ";
+    getline(cin, s);
+
+    int words = 0;
+    bool inWord = false;
+
+    for (char c : s) {
+        if (isspace(c)) {
+            inWord = false;
+        } else if (!inWord) {
+            inWord = true;
+            words++;
+        }
+    }
+
+    cout << "Number of words: " << words << endl;
+    return 0;
+}
