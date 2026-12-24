@@ -1,0 +1,6 @@
+ouble roundTo(double value, int digits) {
+    if (digits < 0) digits = 0;
+    if (digits > 12) digits = 12;
+    double factor = pow(10.0, digits);
+    return round(value * factor) / factor;
+}
