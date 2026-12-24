@@ -1,0 +1,20 @@
+void sortArray(int a[], int n, int direction = 1) {
+    for (int i = 0; i < n - 1; ++i)
+        for (int j = 0; j < n - 1 - i; ++j) {
+            bool needSwap = (direction == 1) ? (a[j] < a[j + 1])
+                                             : (a[j] > a[j + 1]);
+            if (needSwap) swap(a[j], a[j + 1]);
+        }
+}
+void task1() {
+    int a[10];
+    cout << "Введите 10 целых чисел: ";
+    for (int &x : a) cin >> x;
+    int direction;
+    cout << "Направление (1 — по убыванию, 0 — по возрастанию): ";
+    cin >> direction;
+    sortArray(a, 10, direction == 1 ? 1 : 0);
+    cout << "Результат: ";
+    for (int x : a) cout << x << ' ';
+    cout << '\n';
+}
