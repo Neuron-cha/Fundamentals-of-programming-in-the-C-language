@@ -1,0 +1,43 @@
+void task4() {
+    int n;
+    cout << "Размер массива A: "; cin >> n;
+    if (n < 0) { cout << "Размер не может быть отрицательным.\n"; return; }
+    vector<int> a(n);
+    cout << "Введите элементы массива: ";
+    for (int &x : a) cin >> x;
+
+    int choice;
+    cout << "Что удалить?\n1 — четные числа\n2 — нечетные числа\nВыбор: ";
+    cin >> choice;
+    if (choice != 1 && choice != 2) {
+        cout << "Неверный пункт меню.\n";
+        return;
+    }
+    a.erase(remove_if(a.begin(), a.end(), [choice](int x) {
+        return choice == 1 ? x % 2 == 0 : x % 2 != 0;
+    }), a.end());
+    cout << "Массив после удаления: ";
+    print(a);
+}
+int main() {
+    setlocale(LC_ALL, "");
+    int choice;
+    do {
+        cout << "\n=== Урок 13: домашнее задание ===\n"
+             << "1. Элементы A, которых нет в B\n"
+             << "2. Элементы, не являющиеся общими для A и B\n"
+             << "3. Объединение двух массивов\n"
+             << "4. Удаление четных или нечетных элементов\n"
+             << "0. Выход\nВыбор: ";
+        cin >> choice;
+        switch (choice) {
+            case 1: task1(); break;
+            case 2: task2(); break;
+            case 3: task3(); break;
+            case 4: task4(); break;
+            case 0: break;
+            default: cout << "Неверный пункт.\n";
+        }
+    } while (choice != 0);
+    return 0;
+}
