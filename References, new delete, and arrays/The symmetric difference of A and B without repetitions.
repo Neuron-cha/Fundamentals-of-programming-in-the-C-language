@@ -1,0 +1,13 @@
+void task2() {
+    vector<int> a = readArray("A");
+    vector<int> b = readArray("B");
+    vector<int> result;
+    for (int x : a)
+        if (!contains(b, x) && !contains(result, x))
+            result.push_back(x);
+    for (int x : b)
+        if (!contains(a, x) && !contains(result, x))
+            result.push_back(x);
+    cout << "Элементы, которые есть только в одном массиве: ";
+    print(result);
+}
