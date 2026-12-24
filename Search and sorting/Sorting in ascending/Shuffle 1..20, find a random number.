@@ -1,0 +1,38 @@
+void task3() {
+    vector<int> a(20);
+    for (int i = 0; i < 20; ++i) a[i] = i + 1;
+    shuffle(a.begin(), a.end(), rng);
+    cout << "Перемешанный массив: "; print(a);
+
+    uniform_int_distribution<int> dist(1, 20);
+    int key = dist(rng);
+    auto it = find(a.begin(), a.end(), key);
+    int pos = static_cast<int>(it - a.begin());
+    cout << "Случайное число: " << key << ", позиция (индекс с нуля): "
+         << pos << '\n';
+
+    sort(a.begin(), a.begin() + pos, greater<int>());
+    sort(a.begin() + pos + 1, a.end());
+    cout << "Итоговый массив: "; print(a);
+    cout << "Элемент на найденной позиции не изменялся.\n";
+}
+int main() {
+    setlocale(LC_ALL, "");
+    int choice;
+    do {
+        cout << "\n=== Урок 10: домашнее задание ===\n"
+             << "1. Сортировка 10 чисел по выбранному направлению\n"
+             << "2. Сортировка между крайними отрицательными\n"
+             << "3. Перемешивание 1..20 и сортировка частей\n"
+             << "0. Выход\nВыбор: ";
+        cin >> choice;
+        switch (choice) {
+            case 1: task1(); break;
+            case 2: task2(); break;
+            case 3: task3(); break;
+            case 0: break;
+            default: cout << "Неверный пункт.\n";
+        }
+    } while (choice != 0);
+    return 0;
+}
