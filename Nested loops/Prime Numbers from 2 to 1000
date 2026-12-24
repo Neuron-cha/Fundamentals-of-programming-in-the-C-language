@@ -1,0 +1,18 @@
+#include <iostream>
+
+int main() {
+    for (int num = 2; num <= 1000; ++num) {
+        bool isPrime = true;
+        for (int d = 2; d * d <= num; ++d) {
+            if (num % d == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+        if (isPrime) {
+            std::cout << num << " ";
+        }
+    }
+    std::cout << "\n";
+    return 0;
+}
