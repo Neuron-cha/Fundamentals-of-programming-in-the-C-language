@@ -1,0 +1,19 @@
+#include <iostream>
+
+int main() {
+    int totalCombinations = 0;
+    for (int a = 0; a <= 9; ++a) {
+        for (int b = 0; b <= 9; ++b) {
+            for (int c = 0; c <= 9; ++c) {
+                if (a != b && a != c && b != c) {
+                    std::cout << a << b << c << "\n";
+                    totalCombinations++;
+                }
+            }
+        }
+    }
+    int worstCaseTime = totalCombinations * 3;
+    std::cout << "Total combinations: " << totalCombinations << "\n";
+    std::cout << "Worst case time (seconds): " << worstCaseTime << "\n";
+    return 0;
+}
